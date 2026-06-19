@@ -1,0 +1,137 @@
+\documentclass{setting}
+
+\begin{document}
+\pagenumbering{gobble}
+\renewcommand{\baselinestretch}{1.08}\selectfont
+\titlespacing*{\section}{0cm}{*1.18}{*0.82}
+
+% 背景图说明：
+% 1. 这里放的是一张“校园线稿风格”的示例底图，用来展示页脚水印效果。
+% 2. 如果你要公开发布模板，请确认图片版权/授权；也可以直接替换成自己的城市、学校或纯装饰线稿。
+% 3. 如果不想要背景图，删除或注释掉这一整段 \AddToShipoutPictureBG* 即可。
+% 4. 背景图应该足够淡，避免压住“获奖荣誉/专业技能”等底部文字。
+\AddToShipoutPictureBG*{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south] at ($(current page.south)+(0.55cm,-0.35cm)$)
+      {\includegraphics[width=1.08\paperwidth]{assets/campus_footer_lineart.png}};
+  \end{tikzpicture}%
+}
+
+\noindent
+\begin{minipage}[c]{0.78\textwidth}
+  \centering
+  % 页眉写法建议：
+  % - 姓名用中文真实姓名即可，公开模板请保留“姓名”占位。
+  % - 联系方式只放必要信息：电话、邮箱、GitHub/个人主页；不建议堆太多社交账号。
+  % - 如果 GitHub 还没有整理项目，可以先删除 GitHub 行，避免点进去是空仓库。
+  {\huge\bfseries 姓名\par}
+  \vspace{0.78ex}
+  {\large
+  \begin{tabular}{@{}l@{\hspace{2.0em}}l@{}}
+    % TODO: 替换电话、微信、邮箱和 GitHub 链接；公开发布前务必检查是否仍是真实联系方式。
+    \makebox[1.2em][c]{\faPhone}\,(+86) 1xx-xxxx-xxxx &
+    \makebox[1.2em][c]{\faWechat}\,your-wechat-id \\[0.25ex]
+    \makebox[1.2em][c]{\faEnvelopeO}\,\href{mailto:your.email@example.com}{your.email@example.com} &
+    \makebox[1.2em][c]{\faGithub}\,\href{https://github.com/yourname}{github.com/yourname}
+  \end{tabular}\par}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.18\textwidth}
+  \centering
+  % 照片建议：
+  % - 求职简历可以使用证件照或职业照；学术/英文简历可根据投递场景选择是否保留。
+  % - 公开模板不要上传真实照片；使用者本地替换为 \includegraphics[width=2.45cm]{your-photo} 即可。
+  \begin{tikzpicture}
+    \draw[ResumeGray] (0,0) rectangle (2.45,3.05);
+    \node[align=center, text=ResumeGray] at (1.225,1.525) {照片\\占位};
+  \end{tikzpicture}
+\end{minipage}
+\vspace{-2.0ex}
+
+\fontsize{11.15pt}{13.8pt}\selectfont
+\newcommand{\metric}[1]{\mbox{{\fontspec{Times New Roman}\selectfont{}#1}}}
+
+% =========================
+% 正文写作总原则
+% =========================
+% 1. 每条 bullet 尽量写成“我做了什么 -> 用什么方法/工具 -> 解决什么问题 -> 结果如何”。
+% 2. 少写空泛词，如“参与”“学习”“了解”；多写动作词，如“构建”“设计”“实现”“优化”“评估”“复现”。
+% 3. 能量化就量化：数据规模、准确率、召回率、排名、耗时下降、效率提升、样本数量等。
+% 4. 不要为了显得高级而堆技术名词；技术名词最好和你的具体工作绑定。
+% 5. 公开发布模板时不要上传任何真实 body.tex 正文文件；本模板已将匿名示例正文合并到主文件中。
+
+\logosection{\faGraduationCap}{教育经历}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
+% 教育经历建议：
+% - 学校/学院、专业、学历、时间放在同一行，方便 HR 快速扫读。
+% - 如果学校/专业是优势，可以加粗或靠前；如果绩点一般，可以只写排名、核心课程或不写绩点。
+% - 课程只放和目标岗位/方向相关的 5-7 门，避免把公共课和无关课程全部列上。
+某某大学某某学院 & 专业名称 & 本科 & 20XX.09 -- 20XX.06
+\end{tabular*}
+\begin{itemize}[parsep=0.2ex]
+  \item 成绩信息：绩点 X.XX（排名 X/XXX）
+  \item 研究方向：机器学习、数据挖掘、深度学习应用、数学建模与统计分析
+  \item 主修课程：课程一、课程二、课程三、课程四、课程五、课程六
+\end{itemize}
+
+\logosection{\faFlask}{科研经历}
+% 科研经历建议：
+% - 标题写清楚研究对象和方法，不要只写“大学生创新项目”。
+% - 第一条写你的核心职责，第二条写技术/方法创新，第三条写结果、指标或产出。
+% - 如果项目还没有论文/专利，也可以写实验指标、模型效果、数据规模、代码整理情况。
+\datedline{\textbf{科研项目名称：面向某任务的智能分析系统}}{项目级别/课题类型，20XX.XX -- 20XX.XX}
+\begin{itemize}[parsep=0.2ex]
+  \item 负责构建核心模型流程，完成数据读取、预处理与特征组织，统一多源数据格式。
+  \item 设计关键算法模块，通过对比实验、参数调优和误差分析定位瓶颈，提升模型稳定性。
+  \item 搭建训练、验证和测试流程，记录模型结构、超参数与数据划分结果，支持复现实验。
+  \item 使用准确率、召回率、\metric{F1} 等指标评估效果，并整理阶段性汇报或技术文档。
+\end{itemize}
+
+\logosection{\faTrophy}{项目经历}
+% 项目经历建议：
+% - 项目标题不要太泛，尽量体现任务：如“日志异常检测”“用户流失预测”“政策效应评估”。
+% - 项目 bullet 不要写成课程作业说明，要写出你独立完成的代码、数据处理、建模和评估。
+% - GitHub 上有代码时，README 应包含环境依赖、运行命令、数据说明和样例结果。
+\datedline{\textbf{数据分析与机器学习建模项目}}{20XX.XX -- 20XX.XX}
+\begin{itemize}[parsep=0.2ex]
+  \item 清洗并整合结构化数据与文本数据，处理缺失值、异常值和类别变量，构建用于建模分析的特征表与验证集划分方案。
+  \item 基于业务目标选择分类/回归模型，完成特征工程、交叉验证和模型对比，并通过可视化与误差分析解释关键影响因素。
+  \item 输出模型评估表、特征重要性分析和结论摘要，将实验结果整理为可复用的报告模板或项目文档。
+\end{itemize}
+
+\datedline{\textbf{系统开发或算法实践项目}}{20XX.XX -- 20XX.XX}
+\begin{itemize}[parsep=0.2ex]
+  \item 搭建项目代码结构，封装数据处理、模型训练、评估和结果导出模块，使实验流程能够通过命令行或配置文件重复运行。
+  \item 设计基线方法与改进方法的对照实验，记录模型性能、运行时间和典型失败案例，便于后续迭代和复盘。
+  \item 编写单元测试或样例脚本，检查关键函数的输入输出，并保存核心指标、日志文件和可视化结果。
+  \item 整理 \en{README}、环境依赖和样例输入输出，提升项目在 \en{GitHub} 上的可读性与可复现性。
+\end{itemize}
+
+\logosection{\faStar}{获奖荣誉}
+\begin{itemize}[parsep=0.2ex]
+  % 获奖荣誉建议：
+  % - 按含金量和时间综合排序，通常国家级/国际级放前面。
+  % - 奖项名称尽量使用证书或官网上的正式名称，避免自己改得太口语。
+  % - 如果奖项较少，可以保留 2-3 条；如果没有相关奖项，可以删除本节，把空间留给项目。
+  \item 某某竞赛或奖学金\quad 奖项等级 \hfill 20XX.XX
+  \item 某某学科竞赛\quad 奖项等级 \hfill 20XX.XX
+  \item 某某创新创业项目\quad 奖项等级 \hfill 20XX.XX
+  \item 某某数据分析/算法竞赛\quad 奖项等级 \hfill 20XX.XX
+  \item 某某校级优秀学生或专项奖学金\quad 奖项等级 \hfill 20XX.XX
+\end{itemize}
+
+\logosection{\faCogs}{专业技能}
+\begin{itemize}[parsep=0.2ex]
+  % 专业技能建议：
+  % - 技能区只写“你能用什么”，不要把项目经历重复写一遍。
+  % - 熟悉/掌握/了解要谨慎使用，面试时可能会被追问。
+  % - 编程语言、数据分析、深度学习、工具平台可以分行写，保持简洁。
+  \item 英语：CET-4 / CET-6 / IELTS / TOEFL 等，可按实际情况填写。
+  \item 编程技能：熟悉使用 \en{Python}、\en{MATLAB}、\latexlogo{} 等工具。
+  \item 数据分析：熟悉数据清洗、特征工程、可视化分析、交叉验证、分类/回归建模与误差分析。
+  \item 深度学习：熟悉 \en{CNN}、\en{Transformer} 等常用模型，了解训练、调参、评估、推理与实验记录流程。
+  \item 开发工具：了解 \en{Git}、\en{Linux}、\en{Jupyter Notebook} 等常用开发与实验工具。
+  \item 文档表达：能够整理实验报告、项目 \en{README}、可视化图表与阶段性展示材料。
+\end{itemize}
+
+\end{document}

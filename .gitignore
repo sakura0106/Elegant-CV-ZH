@@ -1,0 +1,24 @@
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+*.pdf
+!resume-template.pdf
+
+# Avoid accidentally committing a private real resume body copied from elsewhere.
+body.tex
+template-body.tex
+
+# Keep private materials out of the public template.
+*.jpg
+*.jpeg
+*.png
+!assets/
+!assets/campus_footer_lineart.png
+*.webp
+private/
+backup*/
